@@ -368,3 +368,10 @@ def test_mask_and_unmask_avoid_extra_trailing_newline(
     unmasked_out = capsys.readouterr().out
     assert unmasked_out == f"To alice@example.com{expected_suffix}"
 
+def test_map_help_warns_output_includes_original_values(monkeypatch, capsys):
+    with pytest.raises(SystemExit) as excinfo:
+        _run_cli(monkeypatch, "map", "--help")
+    assert excinfo.value.code == 0
+    help_text = " ".join(capsys.readouterr().out.split())
+    assert "includes original values even with --json" in help_text
+    assert "keep it private" in help_text
