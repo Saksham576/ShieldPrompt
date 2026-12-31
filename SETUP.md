@@ -158,7 +158,7 @@ shieldprompt inspect "Alice works at alice@acme.com"
 shieldprompt inspect --file notes.txt --json           # types and positions, not the values
 
 # --- dump a sidecar vault for debugging ---
-shieldprompt map --file notes.txt --json
+shieldprompt map --file notes.txt --json   # includes original values, even as JSON — keep private
 ```
 
 To try an explicit vault without a spaCy model, run both commands in a new,
