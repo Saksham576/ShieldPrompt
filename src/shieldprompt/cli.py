@@ -171,14 +171,20 @@ def _build_parser(prog: str = "shieldprompt") -> argparse.ArgumentParser:
     # --- map ---
     map_p = sub.add_parser(
         "map",
-        help="Show token->original mappings from a vault file (includes original values; keep private)",
+        help=(
+            "Show token->original mappings from a vault file "
+            "(includes original values; keep private)"
+        ),
     )
     map_p.add_argument("--file", "-f", help="Original file path (uses default sidecar vault)")
     map_p.add_argument("--vault", "-v", help="Path to vault JSON file")
     map_p.add_argument(
         "--json",
         action="store_true",
-        help="Print mappings as JSON. Output includes original values even with --json; keep it private.",
+        help=(
+            "Print mappings as JSON. Output includes original values "
+            "even with --json; keep it private."
+        ),
     )
     return parser
 
